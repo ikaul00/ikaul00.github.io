@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ish Kaul · Astrophysics</title>
+<meta name="description" content="Ish Kaul — PhD candidate in physics at UC Santa Barbara working on MHD turbulence, AGN accretion disks, and multiphase gas in galaxies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0f15; --bg2:#11151d; --ink:#e9e6df; --soft:#a8a69f; --faint:#6f7179;
+    --line:#232833; --amber:#f2b552; --cyan:#7fd3e6; --rose:#e0607e;
+    --sans:"IBM Plex Sans", system-ui, sans-serif; --mono:"IBM Plex Mono", ui-monospace, monospace;
+    --display:"Instrument Serif", Georgia, serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;
+       font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(242,181,82,.4);transition:color .15s,border-color .15s}
+  a:hover{color:var(--amber);border-color:var(--amber)}
+  img{display:block}
+
+  /* hero */
+  .hero{position:relative}
+  .hero nav{display:flex;justify-content:space-between;padding:26px clamp(22px,5vw,64px);font-family:var(--mono);font-size:13px;letter-spacing:.03em}
+  .hero nav .r{display:flex;gap:24px;flex-wrap:wrap}
+  .hero nav a{border:0;color:var(--soft)}
+  .hero nav a:hover{color:var(--amber)}
+  .hero .t{padding:clamp(60px,9vw,130px) clamp(22px,5vw,64px) 0;max-width:1240px;margin:0 auto}
+  .hero h1{font-family:var(--display);font-weight:400;font-size:clamp(64px,11vw,150px);line-height:.9;margin:0;letter-spacing:-.01em}
+  .hero .tag{font-size:clamp(18px,2vw,22px);color:#d9d6cf;max-width:640px;margin:22px 0 0}
+  .hero .sim{position:relative;margin:clamp(40px,6vw,80px) 0 0}
+  .hero .sim img{width:100%;height:auto;max-height:520px;object-fit:cover;object-position:0 50%}
+  .hero .sim::before{content:"";position:absolute;inset:0;pointer-events:none;
+     background:linear-gradient(180deg,var(--bg) 0%,rgba(12,15,21,0) 22%,rgba(12,15,21,0) 78%,var(--bg) 100%)}
+  .hero .cap{max-width:1240px;margin:8px auto 0;padding:0 clamp(22px,5vw,64px);font-family:var(--mono);font-size:11px;color:var(--faint)}
+
+  .col{max-width:1240px;margin:0 auto;padding:0 clamp(22px,5vw,64px)}
+  .label{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0 0 18px}
+  h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,5vw,60px);line-height:1;margin:0 0 30px;letter-spacing:-.005em}
+  h3{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.1;margin:0 0 6px}
+  p{margin:0 0 18px}
+  .with{font-family:var(--mono);font-size:12px;color:var(--faint);margin:0 0 20px}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:center;padding:90px 0 40px}
+  .about .big{font-size:24px;line-height:1.55;color:#f1eee8;font-weight:300}
+  .about .big em{font-family:var(--display);font-style:italic;font-size:1.15em;color:var(--amber)}
+  .about img{width:300px;height:300px;object-fit:cover;border-radius:50%;filter:saturate(.9) contrast(1.02)}
+  .meta{display:flex;gap:26px;flex-wrap:wrap;font-family:var(--mono);font-size:13px;color:var(--soft);margin-top:30px}
+
+  /* research rows */
+  section{padding-top:120px}
+  .row{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;margin:0 0 110px}
+  .row.flip .media{order:2}
+  .media figcaption{font-family:var(--mono);font-size:11.5px;line-height:1.55;color:var(--faint);margin-top:12px}
+  .media img{width:100%}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .duo img{aspect-ratio:1/1.05;object-fit:cover}
+  .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:420px}
+  .tri img{height:440px;object-fit:cover}
+  .stack img + img{margin-top:6px}
+  .kw{color:var(--cyan)}
+
+  /* pubs as a timeline */
+  .pubs{position:relative;margin-top:10px}
+  .pub{display:grid;grid-template-columns:110px 1fr;gap:28px;padding:22px 0;border-top:1px solid var(--line)}
+  .pub:last-child{border-bottom:1px solid var(--line)}
+  .pub .y{font-family:var(--mono);font-size:13px;color:var(--faint);padding-top:4px}
+  .pub .y b{display:block;font-weight:500;color:var(--amber);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+  .pub .ti{font-size:19px;font-weight:400;color:#f3f0ea;line-height:1.45;margin:0 0 6px}
+  .pub .au{font-size:15px;color:var(--soft);margin:0}
+  .pub .au strong{color:var(--ink);font-weight:500}
+  .pub .lk{font-family:var(--mono);font-size:12px;margin-top:8px;display:flex;gap:16px;color:var(--soft)}
+
+  /* talks */
+  .talks{columns:2;column-gap:64px;font-size:16px}
+  .talk{break-inside:avoid;padding:0 0 16px}
+  .talk .d{font-family:var(--mono);font-size:11.5px;color:var(--faint);display:block}
+  .talk .v{color:var(--soft);font-size:14px}
+
+
+  .teach{display:grid;grid-template-columns:1.3fr 1fr;gap:72px}
+  ul.list{list-style:none;padding:0;margin:0;font-size:16px}
+  ul.list li{padding:0 0 14px}
+  ul.list li span{display:block;font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+
+  footer{margin-top:130px;padding:34px 0 60px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--faint)}
+  footer .col{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media (max-width:900px){
+    .about{grid-template-columns:1fr;gap:36px;padding-top:70px}
+    .about img{width:200px;height:200px;order:-1}
+    .row,.row.flip{grid-template-columns:1fr;gap:28px;margin-bottom:80px}
+    .row.flip .media{order:0}
+    .tri img{height:340px}
+    .talks{columns:1}
+    .teach{grid-template-columns:1fr;gap:30px}
+    .pub{grid-template-columns:1fr;gap:6px}
+    .hero nav .r{gap:14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <nav>
+    <a href="#">ish kaul</a>
+    <div class="r">
+      <a href="#research">research</a>
+      <a href="#papers">papers</a>
+      <a href="#talks">talks</a>
+      <a href="#teaching">teaching</a>
+      <a href="../assets/Ish_Kaul_CV.pdf">cv</a>
+    </div>
+  </nav>
+  <div class="t">
+    <h1>Ish Kaul</h1>
+    <p class="tag">Astrophysicist at UC Santa Barbara, simulating magnetized, turbulent gas around black holes and galaxies.</p>
+  </div>
+  <figure class="sim" style="margin-bottom:0">
+    <img src="../assets/img/tail_Tn.jpg" alt="Temperature and density of gas behind a runaway supermassive black hole, showing a bow shock and a long cold tail">
+  </figure>
+  <div class="cap">temperature (top) and density (bottom) in the wake of a runaway supermassive black hole · Kaul &amp; Oh 2026</div>
+</header>
+
+<main class="col">
+
+<div class="about">
+  <div>
+    <p class="big">I’m a PhD candidate in physics at UCSB. I work on <em>MHD turbulence</em>, accretion onto supermassive black holes, and the <em>multiphase</em> gas in and around galaxies, mostly by running large simulations and comparing them with what telescopes see.</p>
+    <p>In 2026 I was a pre-doctoral fellow at the Center for Computational Astrophysics at the Flatiron Institute, working with Yan-Fei Jiang. At UCSB I work with S. Peng Oh and Omer Blaes. I studied physics and applied mathematics at Princeton.</p>
+    <div class="meta">
+      <a href="mailto:ikaul@ucsb.edu">ikaul@ucsb.edu</a>
+      <a href="https://github.com/ikaul00">github</a>
+      <a href="https://linkedin.com/in/ish-kaul-859a65149">linkedin</a>
+      <a href="https://ui.adsabs.harvard.edu/search/q=author%3A%22Kaul%2C%20I.%22%20year%3A2024-2027&sort=date%20desc">ads</a>
+      <a href="../assets/Ish_Kaul_CV.pdf">cv.pdf</a>
+    </div>
+  </div>
+  <img src="../assets/img/ish.jpg" alt="Portrait of Ish Kaul">
+</div>
+
+<section id="research">
+  <p class="label">Research</p>
+  <h2>What I work on</h2>
+
+  <div class="row">
+    <figure class="media" style="margin:0">
+      <div class="duo">
+        <img src="../assets/img/disk_density.jpg" alt="Density slice of a simulated AGN accretion disk">
+        <img src="../assets/img/disk_magnetic.jpg" alt="Magnetic pressure and field lines in a simulated AGN disk">
+      </div>
+      <figcaption>density · magnetic pressure and field lines in a radiation-MHD AGN disk</figcaption>
+    </figure>
+    <div>
+      <h3>Accretion disks around supermassive black holes</h3>
+      <p class="with">with Yan-Fei Jiang &amp; Omer Blaes</p>
+      <p>AGN disks are dominated by radiation and magnetic pressure, and that sets both their structure and their light. Using global <span class="kw">radiation-MHD</span> simulations with realistic opacities, I connect disk structure to the extreme-UV and soft X-ray spectrum, and show that <span class="kw">magnetosonic waves</span> can drive the temperature fluctuations seen in reverberation mapping.</p>
+      <p>With <span class="kw">multigroup radiative transfer</span>, I extract spectra directly from the simulations. Thin, sub-Eddington disks show a suppressed Lyman edge.</p>
+    </div>
+  </div>
+
+  <div class="row flip">
+    <figure class="media" style="margin:0">
+      <div class="tri">
+        <img src="../assets/img/stream_rho.jpg" alt="Density of a magnetized cold stream">
+        <img src="../assets/img/stream_T.jpg" alt="Temperature of a magnetized cold stream">
+        <img src="../assets/img/stream_B.jpg" alt="Magnetic field around a cold stream">
+      </div>
+      <figcaption>a magnetized cold stream falling through a stratified halo · ρ, T, |B|</figcaption>
+    </figure>
+    <div>
+      <h3>Multiphase gas in halos, tails and coronae</h3>
+      <p class="with">with S. Peng Oh</p>
+      <p>Cold gas moving through hot galactic atmospheres can be shredded, or it can grow by cooling the hot gas around it. With Athena++ and realistic halo profiles, I showed how <span class="kw">magnetic tension</span> changes the survival and growth of infalling clouds and cold streams in the circumgalactic medium.</p>
+      <p>The same physics gives a dynamical test for <span class="kw">cooling-induced entrainment</span> in the tail of a runaway supermassive black hole, now confirmed with JWST. I am also applying it to coronal rain on the Sun.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <figure class="media" style="margin:0">
+      <img src="../assets/img/disk_waves.jpg" alt="Space-time diagram of temperature fluctuations in a simulated AGN disk">
+      <figcaption>δT/T across radius and time · outward-moving magnetosonic waves</figcaption>
+    </figure>
+    <div>
+      <h3>Compressible MHD turbulence</h3>
+      <p>I developed a spectral density-variance budget that separates conservative transfer from <span class="kw">compressive production</span>, and used driven isothermal MHD simulations to measure how shocks flatten the density spectrum at high Mach number. With Hsiao-Wen Chen and Yuan Li, I measured turbulence in the intracluster medium with velocity structure functions.</p>
+      <p style="color:var(--soft);font-size:16px">Earlier: supernova-driven ISM turbulence with TIGRESS (with Eve Ostriker &amp; Chang-Goo Kim), and drift-wave turbulence in tokamaks with Dedalus at PPPL (with Greg Hammett, <a href="https://ikaul00.github.io/plasma-turbulence-dedalus/">project page</a>).</p>
+    </div>
+  </div>
+</section>
+
+<section id="papers" style="padding-top:20px">
+  <p class="label">Publications</p>
+  <h2>Papers</h2>
+  <div class="pubs">
+    <div class="pub"><div class="y">2026<b>first author</b></div><div>
+      <p class="ti">Geometrically Thin Sub-Eddington AGN Accretion Disks Show a Suppressed Lyman Edge</p>
+      <p class="au"><strong>Kaul, I.</strong>, Jiang, Y.-F., Blaes, O., &amp; Zhang, L. · <em>ApJ Letters</em> 1009, L54</p>
+      <div class="lk"><a href="https://iopscience.iop.org/article/10.3847/2041-8213/aea981/meta">journal</a><a href="https://arxiv.org/abs/2609.22421">arXiv</a></div></div></div>
+    <div class="pub"><div class="y">2026<b>first author</b></div><div>
+      <p class="ti">A Dynamical Test for Cooling-Induced Entrainment in a Runaway Supermassive Black Hole Tail</p>
+      <p class="au"><strong>Kaul, I.</strong> &amp; Oh, S. P. · <em>MNRAS Letters</em> 550(2)</p>
+      <div class="lk"><a href="https://academic.oup.com/mnras/article/550/2/stag1275/8725760">journal</a><a href="https://arxiv.org/abs/2604.13155">arXiv</a></div></div></div>
+    <div class="pub"><div class="y">2026</div><div>
+      <p class="ti">JWST Confirmation of a Runaway Supermassive Black Hole via its Supersonic Bow Shock</p>
+      <p class="au">van Dokkum, P., Jennings, C., Pasha, I., Conroy, C., <strong>Kaul, I.</strong>, et al. · <em>ApJ Letters</em> 998, L27</p>
+      <div class="lk"><a href="https://iopscience.iop.org/article/10.3847/2041-8213/ae3d0e">journal</a><a href="https://arxiv.org/abs/2512.04166">arXiv</a></div></div></div>
+    <div class="pub"><div class="y">2025<b>first author</b></div><div>
+      <p class="ti">Magnetosonic Waves as a Driver of Observed Temperature Fluctuation Patterns in AGN Accretion Disks</p>
+      <p class="au"><strong>Kaul, I.</strong>, Blaes, O., Jiang, Y.-F., &amp; Zhang, L. · <em>ApJ</em> 991, 194</p>
+      <div class="lk"><a href="https://iopscience.iop.org/article/10.3847/1538-4357/adfd51">journal</a><a href="https://arxiv.org/abs/2506.11189">arXiv</a></div></div></div>
+    <div class="pub"><div class="y">2025<b>first author</b></div><div>
+      <p class="ti">Tales of Tension: Magnetized Infalling Clouds and Cold Streams in the CGM</p>
+      <p class="au"><strong>Kaul, I.</strong>, Tan, B., Oh, S. P., &amp; Mandelker, N. · <em>MNRAS</em> 539, 3669</p>
+      <div class="lk"><a href="https://academic.oup.com/mnras/article/539/4/3669/8123409">journal</a><a href="https://arxiv.org/abs/2502.17549">arXiv</a></div></div></div>
+    <div class="pub"><div class="y">2025</div><div>
+      <p class="ti"><em>Eppur Si Muove</em>: Self-Sustained Streaming Motions in Multi-Phase MHD</p>
+      <p class="au">Wang, C., Oh, S. P., Jiang, Y.-F., &amp; <strong>Kaul, I.</strong> · <em>MNRAS</em> 544, 4119</p>
+      <div class="lk"><a href="https://doi.org/10.1093/mnras/staf1968">journal</a><a href="https://arxiv.org/abs/2507.00136">arXiv</a></div></div></div>
+    <div class="pub"><div class="y">2025</div><div>
+      <p class="ti">Radiation and Magnetic Pressure Support in Accretion Disks around Supermassive Black Holes and the Physical Origin of the Extreme Ultraviolet to Soft X-ray Spectrum</p>
+      <p class="au">Jiang, Y.-F., Blaes, O., <strong>Kaul, I.</strong>, &amp; Zhang, L. · <em>ApJ</em> 988, 43</p>
+      <div class="lk"><a href="https://iopscience.iop.org/article/10.3847/1538-4357/addecb">journal</a><a href="https://arxiv.org/abs/2505.09671">arXiv</a></div></div></div>
+    <div class="pub"><div class="y">submitted</div><div>
+      <p class="ti">The Nature of Turbulence in the Intracluster Medium Measured by Velocity Structure Functions</p>
+      <p class="au"><strong>Kaul, I.</strong>, Chen, H.-W., &amp; Li, Y. · submitted to <em>ApJ</em></p></div></div>
+    <div class="pub"><div class="y">in prep.</div><div>
+      <p class="ti">The Impact of Supernova Clustering on Stellar Feedback-Driven Turbulence in Disk Galaxies</p>
+      <p class="au"><strong>Kaul, I.</strong>, Ostriker, E., &amp; Kim, C.-G.</p></div></div>
+  </div>
+</section>
+
+</main>
+
+
+
+<main class="col">
+<section id="talks">
+  <p class="label">Talks</p>
+  <h2>Recent talks</h2>
+  <div class="talks">
+    <div class="talk"><span class="d">aug 2026</span>ICTS Seminar, Bangalore</div>
+    <div class="talk"><span class="d">aug 2026</span>IISc Special Seminar, Bangalore</div>
+    <div class="talk"><span class="d">may 2026</span>Pre-doctoral Symposium, CCA, Flatiron <span class="v">· <a href="https://youtu.be/8fiLrXU-ObI">video</a></span></div>
+    <div class="talk"><span class="d">may 2026</span>Astro Coffee, Institute for Advanced Study <span class="v">· invited</span></div>
+    <div class="talk"><span class="d">apr 2026</span>CCPP Informal Talk, NYU <span class="v">· invited · <a href="https://www.youtube.com/watch?v=web5PAj8Z_U">video</a></span></div>
+    <div class="talk"><span class="d">apr 2026</span>Galaxy Formation Group, Columbia</div>
+    <div class="talk"><span class="d">apr 2026</span>FCAD Astronomy Seminar, UMass Amherst <span class="v">· invited</span></div>
+    <div class="talk"><span class="d">apr 2026</span>Astroplasmas Blackboard Seminar, CCA</div>
+    <div class="talk"><span class="d">apr 2026</span>Star Formation &amp; ISM Seminar, Princeton</div>
+    <div class="talk"><span class="d">jan 2026</span>CCA / NY Area Galaxy Formation Seminar</div>
+    <div class="talk"><span class="d">dec 2025</span>Rubin/LSST AGN Variability Subgroup <span class="v">· invited</span></div>
+    <div class="talk"><span class="d">nov 2025</span>Modelling Multiphase Media, Ringberg Castle</div>
+    <div class="talk"><span class="d">oct 2025</span>MIST2025: Cosmic Turbulence &amp; Magnetic Fields, Corsica</div>
+    <div class="talk"><span class="d">sep 2025</span>Workshop on Super-Eddington Accretion, CCA</div>
+    <div class="talk"><span class="d">jul 2025</span>Midwest Magnetic Fields Conference, UW–Madison</div>
+    <div class="talk"><span class="d">oct 2024</span>Galaxies Group, University of Michigan</div>
+    <div class="talk"><span class="d">sep 2024</span>GalFresca ’24, Carnegie Observatories</div>
+    <div class="talk"><span class="d">aug 2024</span>Multiphase Madness, Harvard CfA <span class="v">· <a href="https://www.youtube.com/watch?v=SfwBszJhEZI">video</a></span></div>
+    <div class="talk"><span class="d">nov 2021</span>APS Division of Plasma Physics <span class="v">· <a href="https://meetings.aps.org/Meeting/DPP21/Session/JP11.165">abstract</a></span></div>
+  </div>
+</section>
+
+<section id="teaching">
+  <p class="label">Teaching, outreach &amp; the rest</p>
+  <h2>Beyond papers</h2>
+  <div class="teach">
+    <div>
+      <p>This fall I designed and taught <em>From Your Coffee Mug to the Universe</em>, a fluids course for high school students at UCSB’s <a href="https://sst.csep.ucsb.edu/">School for Scientific Thought</a>, with tabletop Rayleigh–Taylor, Rayleigh–Bénard and Taylor–Couette demos, laser-lit turbulence, and a <a href="https://drive.google.com/file/d/1yoV_aapPvNQhcaN2Gjy04izdjK4DZ7TK/view?usp=sharing">Kelvin–Helmholtz tank</a> I built from scratch.</p>
+      <p>I gave the public talk <em>Galactic Atmospheres and Galactic Rain</em> at the Santa Barbara Museum of Natural History (<a href="https://youtu.be/kjtK4Y0PUkk">video</a>), and spoke at Astronomy on Tap in Western Massachusetts.</p>
+      <p>Away from simulations I’m a competitive beatboxer (three best-beatboxer awards with UCSB Ravaani), a former djembe player in Princeton’s African Music Ensemble, and a distance runner.</p>
+    </div>
+    <ul class="list">
+      <li>Guest lecture on accretion disks, PHYS 234 <span>fall 2026 · <a href="https://drive.google.com/file/d/1PBHe8fYWQpguie2rEOuRsrGsENV5N5-O/view?usp=sharing">notes</a></span></li>
+      <li>PHYS 128AL, Advanced Experimental Lab <span>fall 2026</span></li>
+      <li>TA, PHYS 6 labs and PHYS 104 <span>2022–2023</span></li>
+      <li>Pre-doctoral Fellowship, CCA Flatiron <span>2026</span></li>
+      <li>~17M CPU hours as PI / Co-I on NSF ACCESS <span>2023–2026</span></li>
+      <li>Side projects on <a href="https://github.com/ikaul00">GitHub</a> <span>Navier–Stokes solver, CNNs, Gaia halo</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><div class="col">
+  <span>Ish Kaul · Physics, UC Santa Barbara</span>
+  <span>all images from my simulations · updated dec 2026</span>
+</div></footer>
+
+</body>
+</html>
