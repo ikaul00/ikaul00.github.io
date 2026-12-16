@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Ish Kaul</title>
+<meta name="description" content="Research — Ish Kaul, UC Santa Barbara.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="home" href="index.html">Ish Kaul</a>
+  <nav>
+    <a href="research.html" aria-current="page">Research</a>
+    <a href="publications.html">Publications</a>
+    <a href="talks.html">Talks</a>
+    <a href="teaching.html">Teaching &amp; outreach</a>
+    <a href="cv.html">CV</a>
+  </nav>
+</header>
+<main class="col">
+<div class="pagehead">
+  <h1>Research</h1>
+  <p>MHD turbulence and flows, AGN accretion, the multiphase ISM and CGM, and the numerical methods that tie them together.</p>
+</div>
+
+<div class="row">
+  <figure class="media">
+    <div class="duo">
+      <img src="../assets/img/disk_density.jpg" alt="Density slice of a simulated AGN accretion disk">
+      <img src="../assets/img/disk_magnetic.jpg" alt="Magnetic pressure and field lines in a simulated AGN disk">
+    </div>
+    <figcaption>Gas density (left) and magnetic pressure with field lines (right) in a global radiation-MHD simulation of a thin AGN disk.</figcaption>
+  </figure>
+  <div>
+    <h2>Accretion disks around supermassive black holes</h2>
+    <p class="with">with Yan-Fei Jiang and Omer Blaes</p>
+    <p>The disks that feed supermassive black holes are hot, radiation-dominated and strongly magnetized, and that sets both their structure and the light they give off. Using global radiation-MHD simulations with realistic opacities, I study how radiation and magnetic pressure hold these disks up, and how that structure shapes the extreme-ultraviolet and soft X-ray emission.</p>
+    <p>Observed AGN spectra mostly lack the strong Lyman edge that classical disk models predict. When I restarted our simulations with multigroup radiative transfer, the low densities of a magnetically supported disk made the edge largely disappear.</p>
+  </div>
+</div>
+
+<div class="row flip">
+  <figure class="media">
+    <img src="../assets/img/disk_waves.jpg" alt="Space-time diagram of temperature fluctuations in a simulated AGN disk">
+    <figcaption>Temperature fluctuations δT/T across radius and time. The slanted features are magnetosonic waves travelling outward through the disk.</figcaption>
+  </figure>
+  <div>
+    <h2>Why AGN disks flicker</h2>
+    <p class="with">with Omer Blaes, Yan-Fei Jiang and Lizhong Zhang</p>
+    <p>Observations have found slow, coherent temperature fluctuations in AGN disks that travel both inward and outward at roughly 1–10% of the speed of light. That is far too slow to be light echoing between different parts of the disk. In our simulations, disks with strong turbulent magnetic stresses show temperature waves of 2–4% amplitude near the midplane, and they move at exactly the local fast magnetosonic speed, matching the speeds inferred from observations.</p>
+    <p>For these waves to show up at the surface, the disk photosphere would have to be magnetically dominated, which says something about what real AGN disks look like.</p>
+  </div>
+</div>
+
+<div class="row">
+  <figure class="media">
+    <div class="vcrop">
+      <video src="../assets/video/rbh1_tail.mp4" autoplay muted loop playsinline preload="auto" aria-label="Simulation of the cold gas tail behind RBH-1"></video>
+      <div class="gap"></div>
+    </div>
+    <figcaption>Temperature (top) and density (bottom) as cold gas builds up behind a supersonic source moving through hot halo gas. <a href="../assets/video/rbh1_tail.mp4">Full video with colour bars</a>.</figcaption>
+  </figure>
+  <div>
+    <h2>The tail of a runaway black hole</h2>
+    <p class="with">with S. Peng Oh</p>
+    <p>RBH-1 is the first confirmed runaway supermassive black hole. JWST shows it moving at about 950&nbsp;km/s through a galaxy’s hot halo, trailing a 62&nbsp;kpc tail of cold, glowing gas that slows down along its length.</p>
+    <p>With 3D simulations and turbulent mixing-layer theory, we showed that this slowdown is explained by drag from hot gas cooling onto the tail, and that without radiative cooling no coherent cold tail forms at all. That makes RBH-1 a rare quantitative test of how cold gas grows in hot flows. I was also part of the team that <a href="https://iopscience.iop.org/article/10.3847/2041-8213/ae3d0e">confirmed its bow shock with JWST</a>.</p>
+  </div>
+</div>
+
+<div class="row flip">
+  <figure class="media">
+    <div class="tri">
+      <img src="../assets/img/stream_rho.jpg" alt="Density of a magnetized cold stream">
+      <img src="../assets/img/stream_T.jpg" alt="Temperature of a magnetized cold stream">
+      <img src="../assets/img/stream_B.jpg" alt="Magnetic field around a cold stream">
+    </div>
+    <figcaption>A magnetized cold stream falling through a stratified halo: density, temperature and field strength.</figcaption>
+  </figure>
+  <div>
+    <h2>Clouds, streams and rain</h2>
+    <p class="with">with S. Peng Oh, Brent Tan and Nir Mandelker</p>
+    <p>Galaxies are surrounded by a hot, diffuse circumgalactic medium threaded with much colder gas. Whether a cold cloud or stream survives its fall through this atmosphere, or grows by pulling hot gas into the cold phase, depends on cooling, gravity and magnetic fields. With Athena++ simulations using realistic halo profiles, I showed how magnetic tension changes the survival and growth of infalling clouds and streams.</p>
+    <p>I’m now applying the same ideas to coronal rain, the cool plasma that condenses and falls through the Sun’s hot corona.</p>
+  </div>
+</div>
+
+<div class="row">
+  <div style="grid-column:1/-1;max-width:760px">
+    <h2>Compressible turbulence</h2>
+    <p>Turbulence in astrophysical plasmas is usually supersonic, magnetized, or both. I developed a spectral budget for density variance that separates the conservative transfer of fluctuations from their compressive production, and used driven isothermal MHD simulations to measure how shocks flatten the density spectrum as the Mach number rises. With Hsiao-Wen Chen and Yuan Li, I used velocity structure functions to study turbulence in the intracluster medium.</p>
+    <h2 style="margin-top:70px">Earlier work</h2>
+    <p>For my Princeton senior thesis, with Eve Ostriker and Chang-Goo Kim, I used TIGRESS shearing-box simulations to study how clustered supernovae drive turbulence in the interstellar medium of disk galaxies. At the Princeton Plasma Physics Laboratory, with Greg Hammett, I implemented the Hasegawa–Mima and modified Terry–Horton models in <a href="https://dedalus-project.org/">Dedalus</a> to study drift-wave turbulence and zonal flows in tokamaks (<a href="https://ikaul00.github.io/plasma-turbulence-dedalus/">project page</a>).</p>
+  </div>
+</div>
+
+</main>
+
+<footer><div class="col">
+  <span>Ish Kaul · Department of Physics, UC Santa Barbara · <a href="mailto:ikaul@ucsb.edu">ikaul@ucsb.edu</a></span>
+  <span>Images are from my simulations · Updated December 2026</span>
+</div></footer>
+</body>
+</html>
