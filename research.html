@@ -32,7 +32,14 @@
     <div class="vcrop">
       <video src="assets/video/rbh1_tail.mp4" autoplay muted loop playsinline preload="auto" aria-label="Simulation of the cold gas tail behind RBH-1"></video>
       <div class="gap"></div>
+      <img class="vposter" src="assets/img/rbh1_poster.jpg" alt="">
     </div>
+    <script>
+      (function(){
+        var box=document.currentScript.previousElementSibling, v=box.querySelector('video'), im=box.querySelector('.vposter');
+        v.addEventListener('timeupdate',function(){ if(v.currentTime>1.5) im.style.opacity=0; });
+      })();
+    </script>
     <figcaption>Temperature (top) and density (bottom) as cold gas builds up behind a supersonic source moving through hot halo gas. <a href="assets/video/rbh1_tail.mp4">Full video with colour bars</a>.</figcaption>
   </figure>
   <div>
