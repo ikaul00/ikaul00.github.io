@@ -1,10 +1,6 @@
-# Ish Kaul: academic website drafts
+# ikaul00.github.io
 
-Two static designs of the same content, served with GitHub Pages:
+Source for my academic website, https://ikaul00.github.io.
 
-- `v1/`: light, editorial, serif
-- `v2/`: dark, image-led
-- `v3/`: v2 layout with serif type, split into an intro page and separate pages (latest)
-
-Shared assets live in `assets/` (photo, figures cropped from my papers, CV PDF).
-No build step: plain HTML and CSS. To preview locally, run `python3 -m http.server` here and open http://localhost:8000.
+Plain HTML and CSS, no build step. `style.css` is shared by all pages; images, videos and the CV PDF are in `assets/`.
+To preview locally, run `python3 -m http.server` in this folder and open http://localhost:8000.
